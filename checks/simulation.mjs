@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {newSeason,useTool,endDay,buy,status} from '../game/simulation.js';
+const s=newSeason();
+useTool(s,0);assert.equal(s.seeds.carrot,4);
+s.tool='water';useTool(s,0);assert.equal(s.plots[0].moisture,4);
+endDay(s);assert.ok(s.plots[0].age>0);
+s.plots[0].problem='weed';const age=s.plots[0].age;endDay(s);assert.equal(s.plots[0].age,age);
+s.tool='clear';useTool(s,0);assert.equal(s.plots[0].problem,null);
+s.plots[0].age=3;s.tool='harvest';const cash=s.coins;useTool(s,0);assert.ok(s.coins>cash);assert.equal(s.totals.carrot,1);assert.equal(s.value,s.coins-cash);
+s.coins=200;s.plots.forEach(p=>p.moisture=0);buy(s,'wide');s.tool='water';useTool(s,5);assert.equal(s.plots.filter(p=>p.moisture===4).length,9);
+buy(s,'expanded');assert.equal(s.plots.filter(p=>p.locked).length,0);buy(s,'fertilizer');assert.ok(s.fertilizer);
+Object.assign(s.plots[0],{crop:'tomato',age:4,ripeDays:1});endDay(s);assert.equal(status(s.plots[0]),'wilted');
+s.day=30;endDay(s);assert.ok(s.finished);
+console.log('Simulation checks passed: water, growth, pests, harvest economy, upgrades, golden window, season end.');

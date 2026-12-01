@@ -1,0 +1,13 @@
+// Original botanical silhouettes, drawn in the same small coordinate garden.
+const leaf = (x,y,flip=1) => `<path d="M${x} ${y} q${-27*flip} -29 ${-30*flip} -8 q${5*flip} 20 ${30*flip} 8" fill="#73a651" stroke="#3c7548" stroke-width="2"/>`;
+export function cropArt(type, stage=3, wilt=false){
+ let plant=''; const stem='<path d="M50 74 Q43 45 51 23" fill="none" stroke="#477c43" stroke-width="4"/>';
+ if(stage===0)plant='<ellipse cx="50" cy="72" rx="14" ry="5" fill="#b2966c"/><path d="M50 73v-14" stroke="#7fa95d" stroke-width="3"/>'+leaf(50,60,.45)+leaf(50,64,-.4);
+ else if(stage===1)plant=stem+leaf(49,48)+leaf(49,60,-1)+leaf(50,30,-.6);
+ else if(type==='carrot')plant='<path d="M36 43 Q50 31 64 43 L49 83Z" fill="#ed9145" stroke="#bd6634" stroke-width="2"/><path d="M40 51h13m-9 10h12m-9 10h6" stroke="#f4bc6a" stroke-width="3"/><path d="M49 43Q25 10 35 12M49 43Q51 3 57 8M49 43Q76 11 70 20" stroke="#6da14b" stroke-width="7" fill="none" stroke-linecap="round"/>';
+ else if(type==='tomato')plant=stem+leaf(49,37)+leaf(49,57,-1)+[[-14,1],[15,12],[-2,29]].map(([x,y])=>`<circle cx="${50+x}" cy="${37+y}" r="${stage===2?10:14}" fill="${stage===2?'#a2b759':'#d9654c'}" stroke="#a94c3c" stroke-width="2"/><path d="M${44+x} ${28+y}l6 5 6-5" stroke="#527c43" stroke-width="3" fill="none"/>`).join('');
+ else if(type==='pumpkin')plant=leaf(50,52)+leaf(60,63,-1)+`<path d="M52 45q-9-20 9-20" stroke="#517743" stroke-width="5" fill="none"/><ellipse cx="50" cy="63" rx="${stage===2?24:34}" ry="25" fill="#dd923e" stroke="#b97032" stroke-width="2"/><ellipse cx="50" cy="63" rx="18" ry="25" fill="#edaa49" stroke="#bf7a31" stroke-width="2"/><ellipse cx="50" cy="63" rx="6" ry="25" fill="#f0b658"/>`;
+ else {plant=stem+leaf(48,62)+leaf(50,51,-1);plant+=Array.from({length:10},(_,i)=>`<ellipse cx="50" cy="12" rx="7" ry="15" fill="${stage===2?'#c5b955':'#f3c75b'}" transform="rotate(${i*36} 50 29)"/>`).join('')+'<circle cx="50" cy="29" r="14" fill="#79533b"/><circle cx="46" cy="25" r="2" fill="#c89c57"/><circle cx="55" cy="30" r="2" fill="#c89c57"/>';}
+ return `<svg viewBox="0 0 100 96" aria-hidden="true"><g opacity="${wilt?.5:1}" transform="${wilt?'rotate(15 50 85)':''}">${plant}</g></svg>`;
+}
+export function wateringCan(){return '<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M65 23q29-11 22 17L69 51" fill="none" stroke="#4d7d7c" stroke-width="6"/><path d="M25 34L9 24 4 29 25 55" fill="#77a7a0" stroke="#3e706d" stroke-width="3"/><path d="M25 25h43l5 40q-21 14-48 0Z" fill="#86b9af" stroke="#3e706d" stroke-width="3"/><ellipse cx="47" cy="26" rx="22" ry="6" fill="#b7d6bb"/><path d="M1 38l-1 5m8-1-1 6m6 0-1 5" stroke="#6daab5" stroke-width="3"/><path d="M37 39v20" stroke="#b7d6bb" stroke-width="4"/></svg>';}
